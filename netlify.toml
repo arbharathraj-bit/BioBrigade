@@ -12,10 +12,10 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
-# www → apex (mirrors vercel.json redirect)
+# www → apex
 [[redirects]]
-  from = "https://www.biobrigade.com/*"
-  to = "https://biobrigade.com/:splat"
+  from = "https://www.biobrigade.in/*"
+  to = "https://biobrigade.in/:splat"
   status = 301
   force = true
 
