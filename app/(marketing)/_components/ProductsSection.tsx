@@ -1,24 +1,47 @@
 import Link from "next/link";
 import { Eyebrow } from "./Eyebrow";
 
-const allProducts = [
+type Product = {
+  name: string;
+  cat: string;
+  live: boolean;
+  desc: string;
+  url?: string;
+  steps?: string[];
+};
+
+const allProducts: Product[] = [
   {
     name: "BioPipeline",
     cat: "Agriculture · Drug Discovery",
     live: true,
-    desc: "Plant molecular docking & AI-ranked compound-target intelligence for drug discovery.",
+    url: "https://biopipeline.online",
+    desc: "BioBrigade's flagship deployed product. Input plant species, compound classes, or genome data and receive AI-ranked docking scores, protein target maps, and structured research reports ready for early drug discovery — in under an hour.",
+    steps: [
+      "Plant Input → Compounds",
+      "Compounds → Target Mapping",
+      "Targets → Docking Scores",
+      "Scores → AI Research Report",
+    ],
+  },
+  {
+    name: "RGNav",
+    cat: "Agriculture · Plant Immunity",
+    live: true,
+    url: "https://rgnav.online",
+    desc: "Detect resistance (R) genes in any plant from UniProt, view each gene's AlphaFold structure, profile its NLR classes, and compare species side by side — a live workbench for crop resistance programs.",
+    steps: [
+      "Any plant → R-genes",
+      "R-genes → AlphaFold 3D",
+      "NLR class profiling",
+      "Compare & CSV export",
+    ],
   },
   {
     name: "AMR Scout",
     cat: "Clinical · Public Health",
     live: false,
     desc: "Antimicrobial resistance profiling, drug target identification & compound screening.",
-  },
-  {
-    name: "RGNav",
-    cat: "Agriculture · Plant Immunity",
-    live: false,
-    desc: "Plant R-gene & pathogen effector intelligence for crop resistance programs.",
   },
   {
     name: "BioWorldModel Studio",
@@ -70,7 +93,174 @@ const allProducts = [
   },
 ];
 
+function FeaturedCard({ p }: { p: Product }) {
+  const steps = p.steps ?? [];
+  const domain = p.url?.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return (
+    <div
+      className="hov grid gap-8 md:gap-12 md:grid-cols-[1fr_auto] md:items-center"
+      style={{
+        padding: "38px 42px",
+        borderRadius: "var(--r)",
+        background: "var(--green)",
+        border: "1px solid rgba(212,255,63,0.10)",
+      }}
+    >
+      <div>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "10px",
+            alignItems: "center",
+            marginBottom: "14px",
+          }}
+        >
+          <span
+            style={{
+              fontSize: "10px",
+              fontWeight: 700,
+              color: "rgba(212,255,63,0.38)",
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+            }}
+          >
+            {p.cat}
+          </span>
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "5px",
+              padding: "3px 10px",
+              borderRadius: "100px",
+              background: "rgba(107,255,149,0.1)",
+              border: "1px solid rgba(107,255,149,0.25)",
+              fontSize: "10px",
+              fontWeight: 700,
+              color: "#6BFF95",
+              letterSpacing: "0.08em",
+            }}
+          >
+            <span
+              style={{
+                width: "5px",
+                height: "5px",
+                borderRadius: "50%",
+                background: "#6BFF95",
+                display: "inline-block",
+              }}
+            />
+            LIVE
+          </span>
+        </div>
+        <div
+          className="font-display"
+          style={{
+            fontSize: "clamp(28px, 4vw, 38px)",
+            fontWeight: 700,
+            color: "var(--lime)",
+            lineHeight: 1,
+            letterSpacing: "-0.02em",
+            marginBottom: "14px",
+          }}
+        >
+          {p.name}
+        </div>
+        <p
+          style={{
+            fontSize: "16px",
+            color: "rgba(212,255,63,0.38)",
+            lineHeight: 1.7,
+            maxWidth: "500px",
+          }}
+        >
+          {p.desc}
+        </p>
+        {p.url && (
+          <a
+            href={p.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              marginTop: "22px",
+              padding: "11px 18px",
+              borderRadius: "10px",
+              background: "var(--lime)",
+              color: "var(--green)",
+              fontSize: "13px",
+              fontWeight: 700,
+              letterSpacing: "0.02em",
+              width: "fit-content",
+            }}
+          >
+            Open {domain} ↗
+          </a>
+        )}
+      </div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "8px",
+          flexShrink: 0,
+          width: "min(260px, 100%)",
+        }}
+      >
+        {steps.map((step, i) => {
+          const hot = i === steps.length - 1;
+          return (
+            <div
+              key={i}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
+                padding: "10px 14px",
+                borderRadius: "8px",
+                background: hot
+                  ? "rgba(212,255,63,0.08)"
+                  : "rgba(245,247,245,0.03)",
+                border: `1px solid ${
+                  hot ? "rgba(212,255,63,0.18)" : "rgba(245,247,245,0.06)"
+                }`,
+              }}
+            >
+              <div
+                style={{
+                  width: "6px",
+                  height: "6px",
+                  borderRadius: "50%",
+                  flexShrink: 0,
+                  background: hot ? "#D4FF3F" : "rgba(212,255,63,0.25)",
+                }}
+              />
+              <span
+                style={{
+                  fontSize: "12px",
+                  color: hot
+                    ? "rgba(212,255,63,0.65)"
+                    : "rgba(212,255,63,0.28)",
+                  fontWeight: hot ? 600 : 400,
+                }}
+              >
+                {step}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function ProductsSection() {
+  const featured = allProducts.filter((p) => p.live);
+  const rest = allProducts.filter((p) => !p.live);
+
   return (
     <section
       id="products"
@@ -107,145 +297,20 @@ export function ProductsSection() {
       </div>
 
       <div
-        className="hov grid gap-8 md:gap-12 md:grid-cols-[1fr_auto] md:items-center"
         style={{
-          padding: "38px 42px",
-          borderRadius: "var(--r)",
+          display: "flex",
+          flexDirection: "column",
+          gap: "16px",
           marginBottom: "16px",
-          background: "var(--green)",
-          border: "1px solid rgba(212,255,63,0.10)",
         }}
       >
-        <div>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "10px",
-              alignItems: "center",
-              marginBottom: "14px",
-            }}
-          >
-            <span
-              style={{
-                fontSize: "10px",
-                fontWeight: 700,
-                color: "rgba(212,255,63,0.38)",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-              }}
-            >
-              Agriculture · Drug Discovery
-            </span>
-            <span
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "5px",
-                padding: "3px 10px",
-                borderRadius: "100px",
-                background: "rgba(107,255,149,0.1)",
-                border: "1px solid rgba(107,255,149,0.25)",
-                fontSize: "10px",
-                fontWeight: 700,
-                color: "#6BFF95",
-                letterSpacing: "0.08em",
-              }}
-            >
-              <span
-                style={{
-                  width: "5px",
-                  height: "5px",
-                  borderRadius: "50%",
-                  background: "#6BFF95",
-                  display: "inline-block",
-                }}
-              />
-              LIVE
-            </span>
-          </div>
-          <div
-            className="font-display"
-            style={{
-              fontSize: "clamp(28px, 4vw, 38px)",
-              fontWeight: 700,
-              color: "var(--lime)",
-              lineHeight: 1,
-              letterSpacing: "-0.02em",
-              marginBottom: "14px",
-            }}
-          >
-            BioPipeline
-          </div>
-          <p
-            style={{
-              fontSize: "16px",
-              color: "rgba(212,255,63,0.38)",
-              lineHeight: 1.7,
-              maxWidth: "500px",
-            }}
-          >
-            BioBrigade&apos;s flagship deployed product. Input plant species,
-            compound classes, or genome data and receive AI-ranked docking
-            scores, protein target maps, and structured research reports ready
-            for early drug discovery — in under an hour.
-          </p>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "8px",
-            flexShrink: 0,
-            width: "min(260px, 100%)",
-          }}
-        >
-          {[
-            "Plant Input → Compounds",
-            "Compounds → Target Mapping",
-            "Targets → Docking Scores",
-            "Scores → AI Research Report",
-          ].map((step, i) => (
-            <div
-              key={i}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                padding: "10px 14px",
-                borderRadius: "8px",
-                background:
-                  i === 3 ? "rgba(212,255,63,0.08)" : "rgba(245,247,245,0.03)",
-                border: `1px solid ${
-                  i === 3 ? "rgba(212,255,63,0.18)" : "rgba(245,247,245,0.06)"
-                }`,
-              }}
-            >
-              <div
-                style={{
-                  width: "6px",
-                  height: "6px",
-                  borderRadius: "50%",
-                  flexShrink: 0,
-                  background: i === 3 ? "#D4FF3F" : "rgba(212,255,63,0.25)",
-                }}
-              />
-              <span
-                style={{
-                  fontSize: "12px",
-                  color: i === 3 ? "rgba(212,255,63,0.65)" : "rgba(212,255,63,0.28)",
-                  fontWeight: i === 3 ? 600 : 400,
-                }}
-              >
-                {step}
-              </span>
-            </div>
-          ))}
-        </div>
+        {featured.map((p) => (
+          <FeaturedCard key={p.name} p={p} />
+        ))}
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {allProducts.slice(1).map((p, i) => (
+        {rest.map((p, i) => (
           <div
             key={i}
             className="hov"
