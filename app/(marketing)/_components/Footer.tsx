@@ -22,18 +22,31 @@ const cols = [
     ],
   },
   // Team link removed per requirement.
-  { h: "Company", links: ["About Us", "Roadmap", "Careers", "Press"] },
+  {
+    h: "Company",
+    links: ["How it works", "Pricing", "India & Europe", "FAQ"],
+  },
   {
     h: "Resources",
-    links: [
-      "Documentation",
-      "API Reference",
-      "Blog",
-      "Contact Us",
-      "contact@biobrigade.in",
-    ],
+    links: ["Contact Us", "contact@biobrigade.in"],
   },
 ];
+
+const hrefFor: Record<string, string> = {
+  "How it works": "#howit",
+  Pricing: "#pricing",
+  "India & Europe": "#regions",
+  FAQ: "#faq",
+  "Contact Us": "mailto:contact@biobrigade.in",
+  "contact@biobrigade.in": "mailto:contact@biobrigade.in",
+};
+
+function linkFor(group: string, label: string): string {
+  if (hrefFor[label]) return hrefFor[label];
+  if (group === "Platform") return "#products";
+  if (group === "Solutions") return "#solutions";
+  return "#top";
+}
 
 export function Footer() {
   return (
@@ -124,7 +137,7 @@ export function Footer() {
               {col.links.map((l) => (
                 <div key={l} style={{ marginBottom: "10px" }}>
                   <a
-                    href="#"
+                    href={linkFor(col.h, l)}
                     style={{
                       fontSize: "14px",
                       color: "#ffffff",

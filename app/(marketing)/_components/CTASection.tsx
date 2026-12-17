@@ -116,9 +116,9 @@ export function CTASection() {
             marginBottom: "42px",
           }}
         >
-          Join labs, hospitals, and biotech teams already using BioBrigade to
-          accelerate biological discovery — no hardware, no pipelines, no
-          DevOps.
+          We are onboarding our first pilot partners — research labs,
+          hospitals and biotech teams in India and Europe. No hardware, no
+          pipelines, no DevOps.
         </p>
         <div
           style={{

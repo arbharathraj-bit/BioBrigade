@@ -19,40 +19,58 @@ const body = DM_Sans({
 
 const site = siteUrl();
 
+const TITLE =
+  "BioBrigade — AI Bioinformatics & Molecular Docking Platform | India & Europe";
+const DESCRIPTION =
+  "Cloud bioinformatics for research labs, hospitals and biotech teams in India and Europe: AI molecular docking, plant R-gene analysis, genomics and AMR tools in one platform — no servers, no DevOps.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: {
-    default: "BioBrigade — One platform. Eleven frontiers of biology.",
+    default: TITLE,
     template: "%s · BioBrigade",
   },
-  description:
-    "BioBrigade is the AI-powered computational operating system for modern biotechnology — molecular docking, genomics, diagnostics, and more, with zero infrastructure to manage.",
+  description: DESCRIPTION,
+  applicationName: "BioBrigade",
   keywords: [
     "BioBrigade",
-    "bioinformatics",
-    "AI biotech",
-    "molecular docking",
+    "bioinformatics platform",
+    "cloud bioinformatics",
+    "AI bioinformatics",
+    "molecular docking online",
+    "computational biology services",
+    "bioinformatics services India",
+    "bioinformatics company India",
+    "bioinformatics services Europe",
+    "drug discovery AI platform",
+    "plant R-gene analysis",
+    "antimicrobial resistance analysis",
     "genomics platform",
     "BioPipeline",
-    "drug discovery",
-    "computational biology",
+    "RGNav",
   ],
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     siteName: "BioBrigade",
-    title: "BioBrigade — One platform. Eleven frontiers of biology.",
-    description:
-      "An AI-powered computational platform for research labs, hospitals and biotech teams.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: site,
+    locale: "en_IN",
+    alternateLocale: ["en_GB"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "BioBrigade",
-    description:
-      "The computational operating system for modern biotechnology.",
+    title: TITLE,
+    description: DESCRIPTION,
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
 };
 
 export const viewport: Viewport = {
@@ -72,9 +90,34 @@ export default function RootLayout({
     name: "BioBrigade",
     url: site,
     logo: `${site}/biobrigade-logo.jpg`,
-    sameAs: [site],
-    description:
-      "The computational operating system for modern biotechnology.",
+    email: "contact@biobrigade.in",
+    sameAs: ["https://www.linkedin.com/company/122224239/"],
+    description: DESCRIPTION,
+    areaServed: [
+      { "@type": "Country", name: "India" },
+      { "@type": "Place", name: "Europe" },
+    ],
+    knowsAbout: [
+      "Bioinformatics",
+      "Molecular docking",
+      "Computational biology",
+      "Genomics",
+      "Plant resistance genes",
+      "Antimicrobial resistance",
+    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: "contact@biobrigade.in",
+      areaServed: ["IN", "EU", "GB"],
+      availableLanguage: ["English"],
+    },
+  };
+  const siteLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "BioBrigade",
+    url: site,
   };
   const appLd = {
     "@context": "https://schema.org",
@@ -82,7 +125,8 @@ export default function RootLayout({
     name: "BioBrigade",
     applicationCategory: "ScientificApplication",
     operatingSystem: "Web",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    url: site,
+    description: DESCRIPTION,
   };
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
@@ -95,6 +139,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }}
         />
       </body>
     </html>

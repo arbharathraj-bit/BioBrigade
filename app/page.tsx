@@ -7,6 +7,7 @@ import { ProductsSection } from "./(marketing)/_components/ProductsSection";
 import { HowItWorksSection } from "./(marketing)/_components/HowItWorksSection";
 import { SolutionsSection } from "./(marketing)/_components/SolutionsSection";
 import { PricingSection } from "./(marketing)/_components/PricingSection";
+import { RegionsSection } from "./(marketing)/_components/RegionsSection";
 import { CTASection } from "./(marketing)/_components/CTASection";
 import { Footer } from "./(marketing)/_components/Footer";
 
@@ -23,6 +24,7 @@ export default function Page() {
         <HowItWorksSection />
         <SolutionsSection />
         <PricingSection />
+        <RegionsSection />
         <CTASection />
       </main>
       <Footer />

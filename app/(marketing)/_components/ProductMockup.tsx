@@ -53,7 +53,7 @@ export function ProductMockup() {
             letterSpacing: "0.02em",
           }}
         >
-          BioPipeline — Analysis #1,047
+          BioPipeline — Example analysis
         </div>
         <div
           style={{
